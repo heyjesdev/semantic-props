@@ -2,21 +2,6 @@
 
 @use "sass:color";
 
-@mixin light-dark($prop, $light, $dark) {
-	@media (prefers-color-scheme: light) {
-		#{$prop}: $light;
-	}
-	@media (prefers-color-scheme: dark) {
-		#{$prop}: $dark;
-	}
-	@container style(--theme: light) {
-		#{$prop}: $light;
-	}
-	@container style(--theme: dark) {
-		#{$prop}: $dark;
-	}
-}
-
 :where([semantic-props="3"]) {
 	display: contents;
 
@@ -109,6 +94,21 @@
 	}
 
 	/* Light-Dark: */
+	@mixin light-dark($prop, $light, $dark) {
+		@media (prefers-color-scheme: light) {
+			#{$prop}: $light;
+		}
+		@media (prefers-color-scheme: dark) {
+			#{$prop}: $dark;
+		}
+		@container style(--theme: light) {
+			#{$prop}: $light;
+		}
+		@container style(--theme: dark) {
+			#{$prop}: $dark;
+		}
+	}
+
 	@include light-dark(--background-color, var(--white), var(--black));
 	@include light-dark(--middleground-color, var(--gray-100), var(--gray-900));
 	@include light-dark(--foreground-color, var(--gray-50), var(--gray-950));
