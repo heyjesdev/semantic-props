@@ -3,6 +3,8 @@
 @use "sass:color";
 
 :where([semantic-props="3"]) {
+	color-scheme: light dark;
+
 	/* --- Queries --- */
 
 	/* Breakpoint (Viewport): */
