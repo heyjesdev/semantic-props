@@ -16,7 +16,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 
 ### Changed
 
-- Changed selector from `:root` to the `<semantic-props>` custom element, enabling scoped, versioned instances.
+- Changed selector from `:root` to the `[semantic-props]` attribute, enabling scoped, versioned instances.
 - Changed `-viewport` query props to `-breakpoint` favoring `@container` with fallback to `@media`.
 - Changed color weights to start at `50` with `oklch` lightness at `0.97` and `950` at `0.17`.
 - Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.

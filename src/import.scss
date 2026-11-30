@@ -17,7 +17,7 @@
 	}
 }
 
-:where(semantic-props[version="3"]) {
+:where([semantic-props="3"]) {
 	display: contents;
 
 	/* --- Queries --- */
