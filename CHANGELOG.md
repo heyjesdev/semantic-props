@@ -9,7 +9,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 ### Added
 
 - Added `gold`, `teal`, `violet` and `purple` to color palette.
-- Added `--theme:light|dark` queries for applicable color props.
+- Added `light-dark()` function support for applicable color props.
 - Added `--margin`, `--margin-top|right|bottom|left|header|body|footer` for safe document margins.
 - Added asymmetric modular-scale for fonts using `--small|large-font-ratio` props.
 - Added `--hue-rotate` filter prop.
@@ -28,6 +28,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 ### Removed
 
 - Removed registered custom properties (`@property`), relying on native custom-property inheritance and the `<semantic-props>` scope.
+- Removed `--theme` style query prop.
 - Removed `accent` and `brown` from color palette.
 - Removed `--margin-size` prop.
 - Removed `--low|high-hue-rotate` filter props.

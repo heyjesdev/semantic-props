@@ -7,9 +7,6 @@
 
 	/* --- Queries --- */
 
-	/* Theme: */
-	--theme: none;
-
 	/* Breakpoint (Viewport): */
 	--small-breakpoint: false;
 	--medium-breakpoint: false;
@@ -101,11 +98,8 @@
 		@media (prefers-color-scheme: dark) {
 			#{$prop}: $dark;
 		}
-		@container style(--theme: light) {
-			#{$prop}: $light;
-		}
-		@container style(--theme: dark) {
-			#{$prop}: $dark;
+		@supports (color: light-dark(white, black)) {
+			#{$prop}: light-dark($light, $dark);
 		}
 	}
 
