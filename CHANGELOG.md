@@ -27,7 +27,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 
 ### Removed
 
-- Removed registered custom properties (`@property`), relying on native custom-property inheritance and the `<semantic-props>` scope.
+- Removed registered custom properties (`@property`), relying on native custom-property inheritance and the `[semantic-props]` scope.
 - Removed `--theme` style query prop.
 - Removed `accent` and `brown` from color palette.
 - Removed `--margin-size` prop.
