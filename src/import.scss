@@ -2,7 +2,7 @@
 
 @use "sass:color";
 
-:where([semantic-props="3"]) {
+:where(semantic-props[version="3"]) {
 	color-scheme: light dark;
 
 	/* --- Queries --- */
