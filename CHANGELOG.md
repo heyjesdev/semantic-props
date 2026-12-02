@@ -20,7 +20,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 - Changed `-viewport` query props to `-breakpoint` favoring `@container` with fallback to `@media`.
 - Changed color weights to start at `50` with `oklch` lightness at `0.97` and `950` at `0.17`.
 - Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.
-- Changed weights used by `--low|medium-contrast-color` by `100` in their respective mode.
+- Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.
 - Changed sizes to use asymmetric modular-scale `--small|large-ratio` props.
 - Changed `--accent-family` prop name to `--brand-family`.
 - Changed `--small|large-scale` prop names to `--scale-in|out`.
