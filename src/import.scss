@@ -3,6 +3,8 @@
 @use "sass:color";
 
 :where([semantic-props="3"]) {
+	color-scheme: light dark;
+
 	/* --- Queries --- */
 
 	/* Breakpoint (Viewport): */
@@ -90,7 +92,12 @@
 
 	/* Light-Dark: */
 	@mixin light-dark($prop, $light, $dark) {
-		#{$prop}: $light;
+		@media (prefers-color-scheme: light) {
+			#{$prop}: $light;
+		}
+		@media (prefers-color-scheme: dark) {
+			#{$prop}: $dark;
+		}
 		@supports (color: light-dark(white, black)) {
 			#{$prop}: light-dark($light, $dark);
 		}
