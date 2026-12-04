@@ -4,35 +4,28 @@ All relevant changes to Semantic Props will be documented here.
 
 ## [3.0.0] - YYYY-MM-DD
 
-This **breaking change** release aims to improve implementation, scope and configuration while preserving existing functionality... and greatly reduce transfer size.
+This **breaking change** release improves existing implementations while greatly reducing transfer size.
 
 ### Added
 
 - Added `gold`, `teal`, `violet` and `purple` to color palette.
 - Added `light-dark()` function support for applicable color props.
-- Added `--margin`, `--margin-top|right|bottom|left|header|body|footer` for safe document margins.
 - Added asymmetric modular-scale for fonts using `--small|large-font-ratio` props.
 - Added `--hue-rotate` filter prop.
 
 ### Changed
 
-- Changed selector from `:root` to the `<semantic-props>` custom element, enabling scoped, versioned instances.
-- Changed `-viewport` query props to `-breakpoint` favoring `@container` with fallback to `@media`.
+- Changed selector from `:root` to `:where(:root)` for a zero-specificity baseline.
 - Changed color weights to start at `50` with `oklch` lightness at `0.97` and `950` at `0.17`.
-- Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.
 - Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.
 - Changed sizes to use asymmetric modular-scale `--small|large-ratio` props.
+- Changed `--margin-size` prop value from percentage to container-query units (`5%` to `5cqi`).
 - Changed `--accent-family` prop name to `--brand-family`.
-- Changed `--small|large-scale` prop names to `--scale-in|out`.
 
 ### Removed
 
-- Removed registered custom properties (`@property`), relying on native custom-property inheritance and the `<semantic-props>` scope.
-- Removed `--theme` style query prop.
-- Removed `accent` and `brown` from color palette.
-- Removed `--margin-size` prop.
+- Removed `accent` from color palette.
 - Removed `--low|high-hue-rotate` filter props.
-- Removed safe-area props.
 
 ## [2.1.1] - 2026-08-12
 

@@ -2,49 +2,48 @@
 
 @use "sass:color";
 
-:where(semantic-props[version="3"]) {
-	display: contents;
-	color-scheme: light dark;
+/* --- Style Queries --- */
 
-	/* --- Queries --- */
+/* Theme: */
+@property --theme {
+	syntax: "<custom-ident>";
+	inherits: true;
+	initial-value: none;
+}
 
-	/* Breakpoint (Viewport): */
-	--small-breakpoint: false;
-	--medium-breakpoint: false;
-	--large-breakpoint: false;
+/* Viewport: */
+@each $size in (small, medium, large) {
+	@property --#{$size}-viewport {
+		syntax: "true | false";
+		inherits: true;
+		initial-value: false;
+	}
+}
 
+:where(:root) {
 	@media (width >= 20rem) /* 320px */ {
-		--small-breakpoint: true;
+		--small-viewport: true;
 	}
 
 	@media (width >= 48rem) /* 768px */ {
-		--medium-breakpoint: true;
+		--medium-viewport: true;
 	}
 
 	@media (width >= 80rem) /* 1280px */ {
-		--large-breakpoint: true;
+		--large-viewport: true;
 	}
 
-	/* Breakpoint (Container): */
-	@container (width >= 0rem) {
-		--small-breakpoint: false;
-		--medium-breakpoint: false;
-		--large-breakpoint: false;
-	}
+	/* --- Border Style and Radius --- */
 
-	@container (width >= 20rem) /* 320px */ {
-		--small-breakpoint: true;
-	}
+	/* Line (Border Style): */
+	--line: solid;
 
-	@container (width >= 48rem) /* 768px */ {
-		--medium-breakpoint: true;
-	}
+	/* Radius: */
+	--small-radius: 0.5rem; /* 8px */
+	--medium-radius: 1.25rem; /* 20px */
+	--large-radius: 2rem; /* 32px */
 
-	@container (width >= 80rem) /* 1280px */ {
-		--large-breakpoint: true;
-	}
-
-	/* --- Colors --- */
+	/* --- Color Palette --- */
 
 	/* White / Black: */
 	--white: white;
@@ -53,9 +52,10 @@
 	/* Origin: */
 	$origin: (
 		--gray: oklch(0.6 0.02 250),
-		--pink: oklch(0.8 0.1 15),
+		--pink: oklch(0.8 0.1 10),
 		--red: oklch(0.6 0.2 30),
 		--coral: oklch(0.7 0.15 45),
+		--brown: oklch(0.6 0.05 50),
 		--orange: oklch(0.8 0.15 60),
 		--gold: oklch(0.8 0.15 75),
 		--yellow: oklch(0.9 0.15 90),
@@ -93,9 +93,7 @@
 
 	/* Light-Dark: */
 	@mixin light-dark($prop, $light, $dark) {
-		@media (prefers-color-scheme: light) {
-			#{$prop}: $light;
-		}
+		#{$prop}: $light;
 		@media (prefers-color-scheme: dark) {
 			#{$prop}: $dark;
 		}
@@ -106,71 +104,61 @@
 
 	@include light-dark(--background-color, var(--white), var(--black));
 	@include light-dark(--middleground-color, var(--gray-100), var(--gray-900));
-	@include light-dark(--foreground-color, var(--gray-50), var(--gray-950));
+	@include light-dark(--foreground-color, var(--gray-200), var(--gray-800));
 
 	@include light-dark(--low-contrast-color, var(--gray-700), var(--gray-300));
 	@include light-dark(--medium-contrast-color, var(--gray-800), var(--gray-200));
 	@include light-dark(--high-contrast-color, var(--black), var(--white));
 
-	/* --- Sizes --- */
+	/* --- Filter and Opacity Effects --- */
 
-	/* General: */
-	--small-ratio: 0.75;
-	--large-ratio: 1.25;
+	/* Blur: */
+	--light-blur: blur(4px);
+	--medium-blur: blur(8px);
+	--heavy-blur: blur(16px);
 
-	--3x-small: calc(var(--2x-small) * var(--small-ratio));
-	--2x-small: calc(var(--x-small) * var(--small-ratio));
-	--x-small: calc(var(--small) * var(--small-ratio));
-	--small: calc(var(--medium) * var(--small-ratio));
-	--medium: 1rem;
-	--large: calc(var(--medium) * var(--large-ratio));
-	--x-large: calc(var(--large) * var(--large-ratio));
-	--2x-large: calc(var(--x-large) * var(--large-ratio));
-	--3x-large: calc(var(--2x-large) * var(--large-ratio));
-	--4x-large: calc(var(--3x-large) * var(--large-ratio));
-	--5x-large: calc(var(--4x-large) * var(--large-ratio));
-	--6x-large: calc(var(--5x-large) * var(--large-ratio));
-	--7x-large: calc(var(--6x-large) * var(--large-ratio));
-	--8x-large: calc(var(--7x-large) * var(--large-ratio));
-	--9x-large: calc(var(--8x-large) * var(--large-ratio));
+	/* Brightness: */
+	--low-brightness: brightness(0.75);
+	--high-brightness: brightness(1.25);
 
-	--smaller: calc(1em * var(--small-ratio));
-	--larger: calc(1em * var(--large-ratio));
+	/* Contrast: */
+	--low-contrast: contrast(0.75);
+	--high-contrast: contrast(1.25);
 
-	/* Container: */
-	--3x-small-container: 8rem; /* 128px */
-	--2x-small-container: 10rem; /* 160px */
-	--x-small-container: 15rem; /* 240px */
-	--small-container: 20rem; /* 320px */
-	--medium-container: 30rem; /* 480px */
-	--large-container: 48rem; /* 768px */
-	--x-large-container: 64rem; /* 1024px */
-	--2x-large-container: 80rem; /* 1280px */
-	--3x-large-container: 90rem; /* 1440px */
+	/* Grayscale: */
+	--weak-grayscale: grayscale(0.5);
+	--medium-grayscale: grayscale(0.75);
+	--strong-grayscale: grayscale(1);
 
-	/* Radius: */
-	--small-radius: 0.5rem; /* 8px */
-	--medium-radius: 1.25rem; /* 20px */
-	--large-radius: 2rem; /* 32px */
+	/* Hue Rotate: */
+	--hue-rotate: hue-rotate(30deg);
 
-	/* Margin: */
-	--margin-top: clamp(env(safe-area-inset-top), 5cqi, var(--9x-large));
-	--margin-right: clamp(env(safe-area-inset-right), 5cqi, var(--9x-large));
-	--margin-bottom: clamp(env(safe-area-inset-bottom), 5cqi, var(--9x-large));
-	--margin-left: clamp(env(safe-area-inset-left), 5cqi, var(--9x-large));
+	/* Invert: */
+	--weak-invert: invert(0.6);
+	--medium-invert: invert(0.8);
+	--strong-invert: invert(1);
 
-	--margin-header: var(--margin-top) var(--margin-right) 0 var(--margin-left);
-	--margin-body: 0 var(--margin-right) 0 var(--margin-left);
-	--margin-footer: 0 var(--margin-right) var(--margin-bottom) var(--margin-left);
+	/* Saturation: */
+	--low-saturation: saturate(0.75);
+	--high-saturation: saturate(1.25);
 
-	--margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+	/* Sepia: */
+	--weak-sepia: sepia(0.5);
+	--medium-sepia: sepia(0.75);
+	--strong-sepia: sepia(1);
 
-	/* --- Typography --- */
+	/* Opacity: */
+	--low-opacity: 0.4;
+	--medium-opacity: 0.6;
+	--high-opacity: 0.8;
 
-	/* Font Size: */
+	/* --- Font Sizes and Styles --- */
+
+	/* Sizing Ratio: */
 	--small-font-ratio: 0.875;
 	--large-font-ratio: 1.2;
 
+	/* Absolute: */
 	--x-small-font: calc(var(--small-font) * var(--small-font-ratio));
 	--small-font: calc(var(--medium-font) * var(--small-font-ratio));
 	--medium-font: 1rem;
@@ -185,6 +173,7 @@
 	--8x-large-font: calc(var(--7x-large-font) * var(--large-font-ratio));
 	--9x-large-font: calc(var(--8x-large-font) * var(--large-font-ratio));
 
+	/* Relative: */
 	--smaller-font: calc(1em * var(--small-font-ratio));
 	--larger-font: calc(1em * var(--large-font-ratio));
 
@@ -216,22 +205,28 @@
 	--normal-word: normal;
 	--wide-word: 0.2em;
 
-	/* --- Filters --- */
+	/* --- Aspect Ratios --- */
+	--square-ratio: 1 / 1;
+	--landscape-ratio: 4 / 3;
+	--portrait-ratio: 3 / 4;
+	--video-ratio: 16 / 9;
+	--wide-ratio: 21 / 9;
 
-	/* Blur: */
-	--light-blur: blur(4px);
-	--medium-blur: blur(8px);
-	--heavy-blur: blur(16px);
+	/* --- Display Safe-Areas --- */
+	--safe-top: env(safe-area-inset-top);
+	--safe-right: env(safe-area-inset-right);
+	--safe-bottom: env(safe-area-inset-bottom);
+	--safe-left: env(safe-area-inset-left);
 
-	/* Brightness: */
-	--low-brightness: brightness(0.75);
-	--high-brightness: brightness(1.25);
+	--safe: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+	--safe-x: 0 var(--safe-right) 0 var(--safe-left);
+	--safe-y: var(--safe-top) 0 var(--safe-bottom) 0;
 
-	/* Contrast: */
-	--low-contrast: contrast(0.75);
-	--high-contrast: contrast(1.25);
+	--safe-header: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+	--safe-body: var(--safe-x);
+	--safe-footer: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
 
-	/* Shadow: */
+	/* --- Shadow Effects --- */
 	--light-shadow: drop-shadow(0 4px 8px rgb(0 0 0 / 0.1));
 	--medium-shadow: drop-shadow(0 6px 12px rgb(0 0 0 / 0.2));
 	--heavy-shadow: drop-shadow(0 8px 16px rgb(0 0 0 / 0.3));
@@ -248,41 +243,48 @@
 	--medium-text-shadow: 0 6px 12px rgb(0 0 0 / 0.2);
 	--heavy-text-shadow: 0 8px 16px rgb(0 0 0 / 0.3);
 
-	/* Grayscale: */
-	--weak-grayscale: grayscale(0.5);
-	--medium-grayscale: grayscale(0.75);
-	--strong-grayscale: grayscale(1);
+	/* --- Container and Spacing Sizes --- */
 
-	/* Hue Rotate: */
-	--hue-rotate: hue-rotate(30deg);
+	/* Sizing Ratio: */
+	--small-ratio: 0.75;
+	--large-ratio: 1.25;
 
-	/* Invert: */
-	--weak-invert: invert(0.6);
-	--medium-invert: invert(0.8);
-	--strong-invert: invert(1);
+	/* Absolute: */
+	--3x-small: calc(var(--2x-small) * var(--small-ratio));
+	--2x-small: calc(var(--x-small) * var(--small-ratio));
+	--x-small: calc(var(--small) * var(--small-ratio));
+	--small: calc(var(--medium) * var(--small-ratio));
+	--medium: 1rem;
+	--large: calc(var(--medium) * var(--large-ratio));
+	--x-large: calc(var(--large) * var(--large-ratio));
+	--2x-large: calc(var(--x-large) * var(--large-ratio));
+	--3x-large: calc(var(--2x-large) * var(--large-ratio));
+	--4x-large: calc(var(--3x-large) * var(--large-ratio));
+	--5x-large: calc(var(--4x-large) * var(--large-ratio));
+	--6x-large: calc(var(--5x-large) * var(--large-ratio));
+	--7x-large: calc(var(--6x-large) * var(--large-ratio));
+	--8x-large: calc(var(--7x-large) * var(--large-ratio));
+	--9x-large: calc(var(--8x-large) * var(--large-ratio));
 
-	/* Opacity: */
-	--low-opacity: 0.4;
-	--medium-opacity: 0.6;
-	--high-opacity: 0.8;
+	/* Relative: */
+	--smaller: calc(1em * var(--small-ratio));
+	--larger: calc(1em * var(--large-ratio));
 
-	/* Saturation: */
-	--low-saturation: saturate(0.75);
-	--high-saturation: saturate(1.25);
+	/* Margin: */
+	--margin-size: 5cqi;
 
-	/* Sepia: */
-	--weak-sepia: sepia(0.5);
-	--medium-sepia: sepia(0.75);
-	--strong-sepia: sepia(1);
+	/* Container: */
+	--3x-small-container: 8rem; /* 128px */
+	--2x-small-container: 10rem; /* 160px */
+	--x-small-container: 15rem; /* 240px */
+	--small-container: 20rem; /* 320px */
+	--medium-container: 30rem; /* 480px */
+	--large-container: 48rem; /* 768px */
+	--x-large-container: 64rem; /* 1024px */
+	--2x-large-container: 80rem; /* 1280px */
+	--3x-large-container: 90rem; /* 1440px */
 
-	/* --- Aspect Ratios --- */
-	--square-ratio: 1 / 1;
-	--landscape-ratio: 4 / 3;
-	--portrait-ratio: 3 / 4;
-	--video-ratio: 16 / 9;
-	--wide-ratio: 21 / 9;
-
-	/* --- Animations --- */
+	/* --- Animation Timing and Easing --- */
 
 	/* Timing: */
 	--fast-time: 150ms;
@@ -295,13 +297,13 @@
 	--ease-out: ease-out;
 	--ease-in-out: ease-in-out;
 
-	/* --- Transforms --- */
+	/* --- Transform Effects --- */
 
 	/* Scale: */
-	--scale-out: 0.95;
-	--scale-in: 1.05;
+	--small-scale: 0.95;
+	--large-scale: 1.05;
 
-	/* --- Positions --- */
+	/* --- Z-Index Positions --- */
 
 	/* Z-Index: */
 	--z-bottom: -1000;
@@ -310,9 +312,4 @@
 	--z-sticky: 3000;
 	--z-fixed: 4000;
 	--z-top: 5000;
-
-	/* --- Miscellaneous --- */
-
-	/* Line Style: */
-	--line: solid;
 }
