@@ -8,7 +8,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 
 ### Added
 
-- Added `gold`, `teal`, `violet` and `purple` to color palette.
+- Added `gold`, `teal` and `purple` to color palette.
 - Added `light-dark()` function support for applicable color props.
 - Added `--margin`, `--margin-top|right|bottom|left|header|body|footer` for safe document margins.
 - Added asymmetric modular-scale for fonts using `--small|large-font-ratio` props.
