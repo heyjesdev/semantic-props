@@ -3,8 +3,6 @@
 @use "sass:color";
 
 :where(:root) {
-	color-scheme: light dark;
-
 	/* --- Queries --- */
 
 	/* Viewport: */
@@ -76,9 +74,6 @@
 		#{$prop}: $light;
 		@media (prefers-color-scheme: dark) {
 			#{$prop}: $dark;
-		}
-		@supports (color: light-dark(white, black)) {
-			#{$prop}: light-dark($light, $dark);
 		}
 	}
 
