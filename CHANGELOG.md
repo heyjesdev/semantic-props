@@ -17,6 +17,7 @@ This **breaking change** release improves implementation, and aims to preserve f
 
 - Changed selector from `:root` to `:where(:root)` for a zero-specificity baseline.
 - Changed `--theme` prop value from `none` to `auto`.
+- Changed `-viewport` query props naming to `-breakpoint`.
 - Changed color weights to start at `50` with `oklch` lightness at `0.97` and `950` at `0.17`.
 - Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.
 - Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.

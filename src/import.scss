@@ -8,21 +8,21 @@
 	/* Theme: */
 	--theme: auto;
 
-	/* Viewport: */
-	--small-viewport: false;
-	--medium-viewport: false;
-	--large-viewport: false;
+	/* Breakpoint: */
+	--small-breakpoint: false;
+	--medium-breakpoint: false;
+	--large-breakpoint: false;
 
 	@media (width >= 20rem) /* 320px */ {
-		--small-viewport: true;
+		--small-breakpoint: true;
 	}
 
 	@media (width >= 48rem) /* 768px */ {
-		--medium-viewport: true;
+		--medium-breakpoint: true;
 	}
 
 	@media (width >= 80rem) /* 1280px */ {
-		--large-viewport: true;
+		--large-breakpoint: true;
 	}
 
 	/* --- Colors --- */
