@@ -2,46 +2,26 @@
 
 @use "sass:color";
 
-:where(semantic-props[version="3"]) {
-	display: contents;
+:where(:root) {
 	color-scheme: light dark;
 
 	/* --- Queries --- */
 
-	/* Breakpoint (Viewport): */
-	--small-breakpoint: false;
-	--medium-breakpoint: false;
-	--large-breakpoint: false;
+	/* Viewport: */
+	--small-viewport: false;
+	--medium-viewport: false;
+	--large-viewport: false;
 
 	@media (width >= 20rem) /* 320px */ {
-		--small-breakpoint: true;
+		--small-viewport: true;
 	}
 
 	@media (width >= 48rem) /* 768px */ {
-		--medium-breakpoint: true;
+		--medium-viewport: true;
 	}
 
 	@media (width >= 80rem) /* 1280px */ {
-		--large-breakpoint: true;
-	}
-
-	/* Breakpoint (Container): */
-	@container (width >= 0rem) {
-		--small-breakpoint: false;
-		--medium-breakpoint: false;
-		--large-breakpoint: false;
-	}
-
-	@container (width >= 20rem) /* 320px */ {
-		--small-breakpoint: true;
-	}
-
-	@container (width >= 48rem) /* 768px */ {
-		--medium-breakpoint: true;
-	}
-
-	@container (width >= 80rem) /* 1280px */ {
-		--large-breakpoint: true;
+		--large-viewport: true;
 	}
 
 	/* --- Colors --- */
@@ -93,9 +73,7 @@
 
 	/* Light-Dark: */
 	@mixin light-dark($prop, $light, $dark) {
-		@media (prefers-color-scheme: light) {
-			#{$prop}: $light;
-		}
+		#{$prop}: $light;
 		@media (prefers-color-scheme: dark) {
 			#{$prop}: $dark;
 		}

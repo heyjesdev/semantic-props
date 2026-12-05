@@ -4,7 +4,7 @@ All relevant changes to Semantic Props will be documented here.
 
 ## [3.0.0] - YYYY-MM-DD
 
-This **breaking change** release aims to improve implementation, scope and configuration while preserving existing functionality... and greatly reduce transfer size.
+This **breaking change** release improves implementation, and aims to preserve functionality... while greatly reducing transfer size.
 
 ### Added
 
@@ -16,8 +16,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 
 ### Changed
 
-- Changed selector from `:root` to the `<semantic-props>` custom element, enabling scoped, versioned instances.
-- Changed `-viewport` query props to `-breakpoint` favoring `@container` with fallback to `@media`.
+- Changed selector from `:root` to `:where(:root)` for a zero-specificity baseline.
 - Changed color weights to start at `50` with `oklch` lightness at `0.97` and `950` at `0.17`.
 - Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.
 - Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.
@@ -27,7 +26,7 @@ This **breaking change** release aims to improve implementation, scope and confi
 
 ### Removed
 
-- Removed registered custom properties (`@property`), relying on native custom-property inheritance and the `<semantic-props>` scope.
+- Removed registered custom properties (`@property`).
 - Removed `--theme` style query prop.
 - Removed `accent` and `brown` from color palette.
 - Removed `--margin-size` prop.
