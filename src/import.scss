@@ -130,16 +130,7 @@
 	--large-radius: 2rem; /* 32px */
 
 	/* Margin: */
-	--margin-top: clamp(env(safe-area-inset-top), 5cqi, var(--9x-large));
-	--margin-right: clamp(env(safe-area-inset-right), 5cqi, var(--9x-large));
-	--margin-bottom: clamp(env(safe-area-inset-bottom), 5cqi, var(--9x-large));
-	--margin-left: clamp(env(safe-area-inset-left), 5cqi, var(--9x-large));
-
-	--margin-header: var(--margin-top) var(--margin-right) 0 var(--margin-left);
-	--margin-body: 0 var(--margin-right) 0 var(--margin-left);
-	--margin-footer: 0 var(--margin-right) var(--margin-bottom) var(--margin-left);
-
-	--margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+	--margin: 5cqi;
 
 	/* --- Typography --- */
 
@@ -257,6 +248,20 @@
 	--portrait-ratio: 3 / 4;
 	--video-ratio: 16 / 9;
 	--wide-ratio: 21 / 9;
+
+	/* --- Safe Areas --- */
+	--safe-top: env(safe-area-inset-top);
+	--safe-right: env(safe-area-inset-right);
+	--safe-bottom: env(safe-area-inset-bottom);
+	--safe-left: env(safe-area-inset-left);
+
+	--safe: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+	--safe-x: 0 var(--safe-right) 0 var(--safe-left);
+	--safe-y: var(--safe-top) 0 var(--safe-bottom) 0;
+
+	--safe-header: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+	--safe-body: var(--safe-x);
+	--safe-footer: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
 
 	/* --- Animations --- */
 
