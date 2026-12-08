@@ -21,7 +21,7 @@ This **breaking change** release improves implementation, and aims to preserve f
 - Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.
 - Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.
 - Changed sizes to use asymmetric modular-scale `--small|large-ratio` props.
-- Changed `--margin-size` prop name to `--margin` and value to `5cqi` from `5%`.
+- Changed `--margin-size` prop name to `--margin` and value to `min(5cqi, var(--9x-large))` from `5%`.
 - Changed `--accent-family` prop name to `--brand-family`.
 
 ### Removed

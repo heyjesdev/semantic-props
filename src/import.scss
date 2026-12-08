@@ -130,7 +130,7 @@
 	--large-radius: 2rem; /* 32px */
 
 	/* Margin: */
-	--margin: 5cqi;
+	--margin: min(5cqi, var(--9x-large));
 
 	/* --- Typography --- */
 
