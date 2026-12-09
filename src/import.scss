@@ -130,7 +130,18 @@
 	--large-radius: 2rem; /* 32px */
 
 	/* Margin: */
-	--margin: min(5cqi, var(--9x-large));
+	--margin-top: clamp(var(--safe-top), 5cqi, var(--9x-large));
+	--margin-right: clamp(var(--safe-right), 5cqi, var(--9x-large));
+	--margin-bottom: clamp(var(--safe-bottom), 5cqi, var(--9x-large));
+	--margin-left: clamp(var(--safe-left), 5cqi, var(--9x-large));
+
+	--margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+	--margin-x: 0 var(--margin-right) 0 var(--margin-left);
+	--margin-y: var(--margin-top) 0 var(--margin-bottom) 0;
+
+	--margin-header: var(--margin-top) var(--margin-right) 0 var(--margin-left);
+	--margin-body: var(--margin-x);
+	--margin-footer: 0 var(--margin-right) var(--margin-bottom) var(--margin-left);
 
 	/* --- Typography --- */
 

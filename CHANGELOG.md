@@ -9,6 +9,7 @@ This **breaking change** release improves implementation, and aims to preserve f
 ### Added
 
 - Added `gold`, `teal` and `purple` to color palette.
+- Added `--margin`, `--margin-top|right|bottom|left|x|y|header|body|footer` for safe document margins.
 - Added asymmetric modular-scale for fonts using `--small|large-font-ratio` props.
 - Added `--hue-rotate` filter prop.
 
@@ -21,13 +22,13 @@ This **breaking change** release improves implementation, and aims to preserve f
 - Changed weights used by `--background|middleground|foreground-color` to match their logical stacking inference.
 - Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.
 - Changed sizes to use asymmetric modular-scale `--small|large-ratio` props.
-- Changed `--margin-size` prop name to `--margin` and value to `min(5cqi, var(--9x-large))` from `5%`.
 - Changed `--accent-family` prop name to `--brand-family`.
 
 ### Removed
 
 - Removed registered custom properties (`@property`).
 - Removed `accent` and `brown` from color palette.
+- Removed `--margin-size` prop.
 - Removed `--low|high-hue-rotate` filter props.
 
 ## [2.1.1] - 2026-08-12
