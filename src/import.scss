@@ -227,17 +227,17 @@
 	--heavy-text-shadow: 0 8px 16px rgb(0 0 0 / 0.3);
 
 	/* Grayscale: */
-	--weak-grayscale: grayscale(0.5);
+	--light-grayscale: grayscale(0.5);
 	--medium-grayscale: grayscale(0.75);
-	--strong-grayscale: grayscale(1);
+	--heavy-grayscale: grayscale(1);
 
 	/* Hue Rotate: */
 	--hue-rotate: hue-rotate(30deg);
 
 	/* Invert: */
-	--weak-invert: invert(0.6);
+	--light-invert: invert(0.6);
 	--medium-invert: invert(0.8);
-	--strong-invert: invert(1);
+	--heavy-invert: invert(1);
 
 	/* Opacity: */
 	--low-opacity: 0.4;
@@ -249,9 +249,9 @@
 	--high-saturation: saturate(1.25);
 
 	/* Sepia: */
-	--weak-sepia: sepia(0.5);
+	--light-sepia: sepia(0.5);
 	--medium-sepia: sepia(0.75);
-	--strong-sepia: sepia(1);
+	--heavy-sepia: sepia(1);
 
 	/* --- Aspect Ratios --- */
 	--square-ratio: 1 / 1;
