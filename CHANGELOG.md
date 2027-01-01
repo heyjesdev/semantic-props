@@ -23,6 +23,7 @@ This **breaking change** release improves implementation, and aims to preserve f
 - Changed weights used by `--low|medium-contrast-color` to improve their respective contrast.
 - Changed sizes to use asymmetric modular-scale `--small|large-ratio` props.
 - Changed `--accent-family` prop name to `--brand-family`.
+- Changed `--light|medium|heavy-shadow` prop names to `--light|medium|heavy-drop-shadow`.
 - Changed `--weak|strong-grayscale|invert|sepia` prop names to `--light|heavy-grayscale|invert|sepia`.
 
 ### Removed
